@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chefbench3d"
+version = "0.2.0"
+description = "ChefBench 3D: Pure-JAX High-Throughput Visual-Based Long-Horizon 3D Culinary RL Benchmark"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "gymnasium>=0.29",
+    "trimesh>=4.0",
+    "pillow>=10.0",
+    "jax>=0.4.30",
+    "flax>=0.8.0",
+]
+
+[project.optional-dependencies]
+video = [
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.4",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["chefbench*"]
+
+[tool.setuptools.package-data]
+chefbench = ["assets/models/**/*.glb"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
